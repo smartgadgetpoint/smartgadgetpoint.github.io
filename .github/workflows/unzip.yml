@@ -1,0 +1,20 @@
+name: unzip-stories
+on:
+  push:
+    paths:
+      - stories.zip
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -o stories.zip
+          rm stories.zip
+          git config user.name smartgadgetpoint
+          git config user.email sdtanjil81@gmail.com
+          git add -A
+          git commit -m "Add AMP Web Stories" || exit 0
+          git push
